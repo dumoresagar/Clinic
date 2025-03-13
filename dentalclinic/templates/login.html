@@ -1,0 +1,63 @@
+<!-- Updated login.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="bg-light rounded p-5">
+                    <h2 class="text-center mb-4">Sign In</h2>
+                    <form method="post" action="{% url 'login' %}">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                Invalid email or password. Please try again.
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label for="id_username" class="form-label">Email Address</label>
+                            <input type="email" 
+                                   class="form-control {% if form.errors %}is-invalid{% endif %}" 
+                                   id="id_username" 
+                                   name="username" 
+                                   required 
+                                   placeholder="Enter your email"
+                                   value="{{ form.username.value|default:'' }}">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="id_password" class="form-label">Password</label>
+                            <input type="password" 
+                                   class="form-control {% if form.errors %}is-invalid{% endif %}" 
+                                   id="id_password" 
+                                   name="password" 
+                                   required 
+                                   placeholder="Enter your password">
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary w-100 py-3">Login</button>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <input type="hidden" name="next" value="{{ next }}">
+                            <a href="{% url 'password_reset' %}" class="text-decoration-none">Forgot Password?</a>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p class="mb-0">Don't have an account? 
+                            <a href="{% url 'register' %}" class="text-decoration-none">Register here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

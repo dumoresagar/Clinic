@@ -1,11 +1,16 @@
 # views.py
 from django.shortcuts import render
-from django.views.generic import CreateView, FormView
+from django.views.generic import CreateView, FormView,UpdateView
 from django.contrib.auth.views import LogoutView
 from django.urls import reverse_lazy
 from django.contrib.auth import login
 from .forms import UserRegistrationForm, EmailAuthenticationForm
 from django.contrib.auth.decorators import login_required
+from django.urls import reverse_lazy
+from .forms import UserRegistrationForm, UserProfileForm
+from .models import User
+from django.contrib.auth.mixins import LoginRequiredMixin
+
 
 class CustomRegisterView(CreateView):
     form_class = UserRegistrationForm
@@ -46,3 +51,17 @@ def dashboard(request):
         # Add any other context data you want to display
     }
     return render(request, 'dashboard.html', context)
+
+
+class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    model = User
+    form_class = UserProfileForm
+    template_name = 'profile_edit.html'
+    success_url = reverse_lazy('profile_edit')
+    
+    def get_object(self):
+        return self.request.user
+    
+    def form_valid(self, form):
+        # Handle file upload for user_image
+        return super().form_valid(form)

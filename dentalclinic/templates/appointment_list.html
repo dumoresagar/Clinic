@@ -1,0 +1,266 @@
+{% load static %}
+{% load url_replace %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}DentCare - Dental Clinic Website Template{% endblock %}</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Free HTML Templates" name="keywords">
+    <meta content="Free HTML Templates" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'lib/twentytwenty/twentytwenty.css' %}" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .column-filter {
+            width: 100%;
+            padding: 5px;
+            margin-top: 5px;
+        }
+        .pagination {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        /* Add horizontal lines between rows */
+        .styled-table tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        /* Add hover effect for better row distinction */
+        .styled-table tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* Optional: Add ellipsis for long text */
+        .styled-table td {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 150px;  /* Adjust based on your needs */
+        }
+        .sidebar {
+            height: 100vh;
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #f8f9fa;
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .sidebar-header {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .nav-link {
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+        
+        .nav-link:hover {
+            background-color: #e9ecef;
+        }
+        
+        .active {
+            background-color: #007bff;
+            color: white !important;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .card-body h2 {
+            font-weight: 1500;
+            margin-top: 2rem;
+            margin-right: 15rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid py-5">
+    <div class="container">
+       
+
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <a href="{% url 'home' %}" class="navbar-brand p-0">
+                    <h1 class="m-0 text-primary"><i class="fa fa-tooth me-1"></i>DentCare</h1>
+                </a>                
+                <p>Welcome,<br> Dr. {{ user.email }}</p>
+            </div>
+            <nav class="nav flex-column">
+                <a class="nav-link" href="{% url 'dashboard' %}">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a class="nav-link" href="{% url 'appointment_list' %}">
+                    <i class="fas fa-calendar-check"></i> Appointments
+                </a>
+
+                <a class="nav-link" href="{% url 'profile_edit' %}">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+                
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link nav-link text-danger">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </form>
+            </nav>
+        </div>
+
+        <div class="container" style="width: 1600px;">
+            <h2>Appointments List</h2>
+            <form method="get" style="width: 1500px;">
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+            
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>
+                                Patient Name<br>
+                                <input type="text" name="patient_name" value="{{ patient_name }}" placeholder="Filter..." class="column-filter">
+                            </th>
+                            <th>
+                                Address<br>
+                                <input type="text" name="address" value="{{ address }}" placeholder="Filter..." class="column-filter">
+                            </th>
+                            <th>
+                                Age<br>
+                                <input type="text" name="age" value="{{ age }}" placeholder="Filter..." class="column-filter">
+                            </th>
+                            <th>
+                                Mobile Number<br>
+                                <input type="text" name="mobile_number" value="{{ mobile_number }}" placeholder="Filter..." class="column-filter">
+                            </th>
+                            <th>
+                                Doctor Name<br>
+                                <input type="text" name="doctor" value="{{ doctor }}" placeholder="Filter..." class="column-filter">
+                            </th>
+                            <th>
+                                Service Name<br>
+                                <input type="text" name="service" value="{{ service }}" placeholder="Filter..." class="column-filter">
+                            </th>
+                            <th>
+                                Appointment Date<br>
+                                <input type="date" name="appointment_date" value="{{ appointment_date }}" class="column-filter">
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in page_obj %}
+                        <tr>
+                            <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                            <td>{{ appointment.full_name }}</td>
+                            <td>{{ appointment.address }}</td>
+                            <td>{{ appointment.age }}</td>
+                            <td>{{ appointment.mobile_number }}</td>
+                            <td>{{ appointment.doctor_id }}</td>
+                            <td>{{ appointment.service_id }}</td>
+                            <td>{{ appointment.appointment_date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </form>
+            
+            <!-- Pagination Controls -->
+            <div class="pagination">
+                <span class="step-links">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% url_replace request page=1 %}"><button class="btn btn-secondary">&laquo; First</button></a>
+                        <a href="?{% url_replace request page=page_obj.previous_page_number %}"><button class="btn btn-secondary">Previous</button></a>
+                    {% endif %}
+            
+                    <span class="current">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+                    </span>
+            
+                    {% if page_obj.has_next %}
+                        <a href="?{% url_replace request page=page_obj.next_page_number %}"><button class="btn btn-secondary">Next</button></a>
+                        <a href="?{% url_replace request page=page_obj.paginator.num_pages %}"><button class="btn btn-secondary">Last &raquo;</button></a>
+                    {% endif %}
+                </span>
+            </div>
+
+
+          
+    
+
+
+    
+
+
+
+<!-- JavaScript Libraries -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'lib/wow/wow.min.js' %}"></script>
+<script src="{% static 'lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'lib/waypoints/waypoints.min.js' %}"></script>
+<script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+<script src="{% static 'lib/tempusdominus/js/moment.min.js' %}"></script>
+<script src="{% static 'lib/tempusdominus/js/moment-timezone.min.js' %}"></script>
+<script src="{% static 'lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+<script src="{% static 'lib/twentytwenty/jquery.event.move.js' %}"></script>
+<script src="{% static 'lib/twentytwenty/jquery.twentytwenty.js' %}"></script>
+
+<!-- Template Javascript -->
+<script src="{% static 'js/main.js' %}"></script>
+</body>

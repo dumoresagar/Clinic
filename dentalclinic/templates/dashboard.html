@@ -50,6 +50,8 @@
         .main-content {
             margin-left: 250px;
             padding: 20px;
+            justify-content: center;
+            margin: 0 auto;
         }
         
         .sidebar-header {
@@ -116,12 +118,14 @@
                 <a class="nav-link" href="{% url 'dashboard' %}">
                     <i class="fas fa-home"></i> Dashboard
                 </a>
-                <a class="nav-link" href="#">
+                <a class="nav-link" href="{% url 'appointment_list' %}">
                     <i class="fas fa-calendar-check"></i> Appointments
                 </a>
-                <a class="nav-link" href="#">
+
+                <a class="nav-link" href="{% url 'profile_edit' %}">
                     <i class="fas fa-user"></i> Profile
                 </a>
+                
                 <form method="post" action="{% url 'logout' %}" class="d-inline">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-link nav-link text-danger">

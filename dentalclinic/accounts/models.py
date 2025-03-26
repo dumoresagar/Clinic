@@ -10,13 +10,22 @@ from django.db.models.signals import post_save
 from django.dispatch import receiver
 from rest_framework.authtoken.models import Token
 
-GENDER_CHOICES = (("male", "Male"), ("female", "Female"))
-
+GENDER_CHOICES = (
+    ("male", "Male"),
+    ("female", "Female"),
+    ("other", "Other"),
+    ("", "Prefer not to say"),  # Optional blank choice
+)
 
 class User(AbstractUser):
     username = None
     role = models.CharField(max_length=20, error_messages={"required": "Role must be provided"})
-    gender = models.CharField(max_length=10, blank=True, null=True, default="")
+    gender = models.CharField(
+            max_length=10,
+            choices=GENDER_CHOICES,
+            blank=True,
+            default="",
+            verbose_name="Gender")    
     created_at = models.DateTimeField(default=timezone.now, )
     address = models.CharField(max_length=250, blank=True, null=True, default='')
     phone_number = PhoneNumberField(null=True, blank=False, unique=True)

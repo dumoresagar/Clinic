@@ -333,7 +333,7 @@ h6,
     min-width: 400px;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
     width: 100%; /* Increase table width */
-    font-size: 18px; /* Increase text size */
+    font-size: 15px; /* Increase text size */
 }
 
 .styled-table thead tr {

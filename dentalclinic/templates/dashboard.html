@@ -1,5 +1,7 @@
 <!-- dashboard.html -->
 {% load static %}
+{% load url_replace %}
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -134,8 +136,10 @@
                 </form>
             </nav>
         </div>
-
+       
         <div class="container-fluid">
+            {% get_appointment_stats as stats %}
+
             <div class="row mb-4 justify-content-start flex-nowrap">
                 <div class="col-auto mb-3">
                     <div class="card text-white bg-success mb-3" style="max-width: 18rem;">
@@ -143,7 +147,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <h5 class="card-title">Today's Appointments</h5>
-                                    <h2 class="mb-0">{{ 10 }}</h2>
+                                    <h2 class="mb-0">{{ stats.today }}</h2>
                                 </div>
                             </div>
                         </div>
@@ -155,7 +159,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <h5 class="card-title">Last Week Appointments</h5>
-                                    <h2 class="mb-0">{{ 20 }}</h2>
+                                    <h2 class="mb-0">{{ stats.last_week }}</h2>
                                 </div>
                             </div>
                         </div>
@@ -167,7 +171,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <h5 class="card-title">Month Appointments</h5>
-                                    <h2 class="mb-0">{{ 30 }}</h2>
+                                    <h2 class="mb-0">{{ stats.month }}</h2>
                                 </div>
                             </div>
                         </div>
@@ -179,7 +183,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <h5 class="card-title">Total Appointments</h5>
-                                    <h2 class="mb-0">{{ 50 }}</h2>
+                                    <h2 class="mb-0">{{ stats.total }}</h2>
                                 </div>
                             </div>
                         </div>
@@ -191,7 +195,7 @@
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <h5 class="card-title">Rejected Appointments</h5>
-                                    <h2 class="mb-0">{{ 50 }}</h2>
+                                    <h2 class="mb-0">{{ stats.rejected }}</h2>
                                 </div>
                             </div>
                         </div>

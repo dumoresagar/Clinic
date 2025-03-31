@@ -3,6 +3,7 @@ from django.contrib import messages
 from .forms import AppointmentForm
 from django.views import View
 from .models import Appointment,Doctor
+from django.http import JsonResponse
 
 from django.shortcuts import render, get_object_or_404, redirect
 
@@ -38,9 +39,11 @@ class AppointmentListView(View):
             'address': request.GET.get('address', '').strip(),
             'age': request.GET.get('age', '').strip(),
             'mobile_number': request.GET.get('mobile_number', '').strip(),
-            'doctor': request.GET.get('doctor', '').strip(),
-            'service': request.GET.get('service', '').strip(),
+            'doctor_id': request.GET.get('doctor_id', '').strip(),
+            'service_id': request.GET.get('service_id', '').strip(),
             'appointment_date': request.GET.get('appointment_date', '').strip(),
+            'status': request.GET.get('status', '').strip(),
+
         }
 
         # Start with all appointments
@@ -55,12 +58,14 @@ class AppointmentListView(View):
             appointments = appointments.filter(age__icontains=filters['age'])
         if filters['mobile_number']:
             appointments = appointments.filter(mobile_number__icontains=filters['mobile_number'])
-        if filters['doctor']:
-            appointments = appointments.filter(doctor_id__name__icontains=filters['doctor'])
-        if filters['service']:
-            appointments = appointments.filter(service_id__name__icontains=filters['service'])
+        if filters['doctor_id']:
+            appointments = appointments.filter(doctor_id__doctor_name__icontains=filters['doctor_id'])
+        if filters['service_id']:
+            appointments = appointments.filter(service_id__service_name__icontains=filters['service_id'])
         if filters['appointment_date']:
             appointments = appointments.filter(appointment_date__date=filters['appointment_date'])
+        if filters['status']:
+            appointments = appointments.filter(status__icontains=filters['status'])
 
         # Pagination
         paginator = Paginator(appointments.order_by('appointment_date'), 10)
@@ -70,3 +75,17 @@ class AppointmentListView(View):
         # Add filters to context to preserve input values
         context = {'page_obj': page_obj, **filters}
         return render(request, "appointment_list.html", context)
+    
+
+
+def confirm_appointment(request,appointment_id):
+    obj = Appointment.objects.get(id=appointment_id)
+    obj.status = "confirmed"
+    obj.save()
+    return JsonResponse({"message": "Appointment confirmed", "status": obj.status})
+
+def rejected_appointment(request,appointment_id):
+    obj = Appointment.objects.get(id=appointment_id)
+    obj.status = "rejected"
+    obj.save()
+    return JsonResponse({"message": "Appointment rejected", "status": obj.status})

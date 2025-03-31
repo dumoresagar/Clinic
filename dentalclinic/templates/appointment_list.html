@@ -191,16 +191,23 @@
                             </th>
                             <th>
                                 Doctor Name<br>
-                                <input type="text" name="doctor" value="{{ doctor }}" placeholder="Filter..." class="column-filter">
+                                <input type="text" name="doctor_id" value="{{ doctor_id }}" placeholder="Filter..." class="column-filter">
                             </th>
                             <th>
                                 Service Name<br>
-                                <input type="text" name="service" value="{{ service }}" placeholder="Filter..." class="column-filter">
+                                <input type="text" name="service_id" value="{{ service_id }}" placeholder="Filter..." class="column-filter">
                             </th>
                             <th>
                                 Appointment Date<br>
                                 <input type="date" name="appointment_date" value="{{ appointment_date }}" class="column-filter">
                             </th>
+                            <th>
+                                Status<br>
+                                <input type="text" name="status" value="{{ status }}" placeholder="Filter..." class="column-filter">
+                            </th>
+                            <th>Confirm Action</th>
+                            <th>Reject Action</th>
+
                         </tr>
                     </thead>
                     <tbody>
@@ -214,6 +221,32 @@
                             <td>{{ appointment.doctor_id }}</td>
                             <td>{{ appointment.service_id }}</td>
                             <td>{{ appointment.appointment_date }}</td>
+                            <td>{{ appointment.status }}</td>
+                            <td>
+                                <button class="btn confirm-btn {% if appointment.status == 'confirmed' %}btn-primary{% else %}btn-outline-secondary{% endif %}" 
+                                    style="border-radius: 10px;" 
+                                    data-id="{{ appointment.id }}">
+                                    {% if appointment.status == 'confirmed' %}
+                                        <i class="fas fa-check-circle"></i> Confirmed
+                                    {% else %}
+                                        <i class="fas fa-clock"></i> Confirm
+                                    {% endif %}
+                                </button>
+                            </td>
+                            
+                            <td>
+                                <button class="btn reject-btn {% if appointment.status == 'rejected' %}btn-danger{% else %}btn-outline-danger{% endif %}" 
+                                    style="border-radius: 10px;" 
+                                    data-id="{{ appointment.id }}">
+                                    {% if appointment.status == 'rejected' %}
+                                        <i class="fas fa-check-circle"></i> Rejected
+                                    {% else %}
+                                        <i class="fas fa-clock"></i> Reject
+                                    {% endif %}
+                                </button>
+                            </td>
+                            
+                           
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -246,7 +279,49 @@
 
     
 
-
+            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+            <script>
+                $(document).ready(function() {
+                    $(".confirm-btn").click(function() {
+                        let appointmentId = $(this).data("id");
+                        let button = $(this);
+            
+                        $.ajax({
+                            url: `/confirm/${appointmentId}/`,  // Ensure URL matches Django URL pattern
+                            type: "GET",
+                            success: function(response) {
+                                button.removeClass("btn-outline-secondary").addClass("btn-primary");
+                                button.html('<i class="fas fa-check-circle"></i> Confirmed');
+                                button.prop("disabled", true);
+                                alert(response.message);
+                            },
+                            error: function() {
+                                alert("Error confirming appointment.");
+                            }
+                        });
+                    });
+            
+                    $(".reject-btn").click(function() {
+                        let appointmentId = $(this).data("id");
+                        let button = $(this);
+            
+                        $.ajax({
+                            url: `/rejected/${appointmentId}/`,  // Ensure URL matches Django URL pattern
+                            type: "GET",
+                            success: function(response) {
+                                button.removeClass("btn-outline-danger").addClass("btn-danger");
+                                button.html('<i class="fas fa-check-circle"></i> Rejected');
+                                button.prop("disabled", true);
+                                alert(response.message);
+                            },
+                            error: function() {
+                                alert("Error rejecting appointment.");
+                            }
+                        });
+                    });
+                });
+            </script>
+            
 
 <!-- JavaScript Libraries -->
 <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>

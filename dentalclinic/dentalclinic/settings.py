@@ -172,6 +172,11 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-
-# ALLOWED_HOSTS = ['.ngrok-free.app']
-# CORS_ORIGIN_ALLOW_ALL=True
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "https://de7d-103-86-182-50.ngrok-free.app",
+]
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+ALLOWED_HOSTS = ['192.168.2.245','https://de7d-103-86-182-50.ngrok-free.app','.ngrok-free.app']
+CORS_ORIGIN_ALLOW_ALL=True

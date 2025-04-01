@@ -1,5 +1,8 @@
 # views.py
 from django.shortcuts import render
+from .forms import CreateAppointmentModelForm
+from django.shortcuts import render, redirect
+
 
 def home(request):
     return render(request, 'index.html')
@@ -24,3 +27,17 @@ def appointment(request):
 
 def contact(request):
     return render(request, 'contact.html')
+
+def appointment_success(request):
+    return render(request, 'appointment_success.html')
+
+def Createappointment(request):
+    form = CreateAppointmentModelForm()
+    if request.method == 'POST':
+        form = CreateAppointmentModelForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('/appointment-success')
+    template_name = 'create_appointment.html'
+    context = {'form': form}
+    return render(request, template_name, context)

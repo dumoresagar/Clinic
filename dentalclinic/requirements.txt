@@ -4,3 +4,4 @@ gunicorn
 django-environ==0.14.0
 django-import-export
 djangorestframework
+django-phonenumber-field==9.1.0

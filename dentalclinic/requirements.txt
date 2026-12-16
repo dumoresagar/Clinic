@@ -2,4 +2,4 @@ django
 requests
 gunicorn
 django-environ==0.14.0
-import-export
+import-export==0.3.1

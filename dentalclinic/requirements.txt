@@ -7,3 +7,4 @@ djangorestframework
 django-phonenumber-field==9.1.0
 django-crispy-forms==2.7
 crispy-bootstrap5==2026.9
+phonenumbers==9.0.45
